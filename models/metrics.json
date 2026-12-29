@@ -1,0 +1,1000 @@
+{
+  "trained_at": "2026-12-29T04:38:19+00:00",
+  "versions": {
+    "python": "3.13.5",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "data": {
+    "rows": 676,
+    "columns": 30,
+    "products": 52,
+    "categories": 9,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "qty_outliers_iqr": 42,
+    "unchanged_price_share": 0.46597633136094674,
+    "competitor_equals_price_share": {
+      "comp_1": 0.3624260355029586,
+      "comp_2": 0.46893491124260356,
+      "comp_3": 0.4245562130177515
+    }
+  },
+  "split": {
+    "train": {
+      "rows": 369,
+      "from": "2017-01-01",
+      "to": "2018-01-01"
+    },
+    "validation": {
+      "rows": 147,
+      "from": "2018-02-01",
+      "to": "2018-04-01"
+    },
+    "test": {
+      "rows": 160,
+      "from": "2018-05-01",
+      "to": "2018-08-01"
+    }
+  },
+  "best_model": "Random Forest",
+  "params": {
+    "Linear Regression": {},
+    "Random Forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 1,
+      "max_features": 1.0,
+      "random_state": 42
+    },
+    "Gradient Boosting": {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "random_state": 42
+    }
+  },
+  "validation": {
+    "Baseline: previous price": {
+      "mae": 3.9092822801360536,
+      "rmse": 8.017814580658493,
+      "mape": 3.4328084998613417,
+      "r2": 0.9878074597973471,
+      "mae_percent_of_mean": 3.767813707775195
+    },
+    "Baseline: average competitor": {
+      "mae": 38.44339660430839,
+      "rmse": 67.63904713678284,
+      "mape": 33.27439955786164,
+      "r2": 0.13228492852476414,
+      "mae_percent_of_mean": 37.052212227076744
+    },
+    "Linear Regression": {
+      "mae": 4.824549518802716,
+      "rmse": 8.059460376221649,
+      "mape": 4.7441207877549685,
+      "r2": 0.9876804708915167,
+      "mae_percent_of_mean": 4.649959380818223
+    },
+    "Random Forest": {
+      "mae": 3.6881140679860196,
+      "rmse": 8.18504808522863,
+      "mape": 3.3727581146879864,
+      "r2": 0.9872935377834812,
+      "mae_percent_of_mean": 3.5546491006304715
+    },
+    "Gradient Boosting": {
+      "mae": 4.588181400269583,
+      "rmse": 8.242238265619099,
+      "mape": 4.842986535148263,
+      "r2": 0.9871153534679493,
+      "mae_percent_of_mean": 4.422144919423234
+    }
+  },
+  "ablation_validation": {
+    "all inputs": {
+      "mae": 3.6881140679860196,
+      "rmse": 8.18504808522863,
+      "mape": 3.3727581146879864,
+      "r2": 0.9872935377834812,
+      "mae_percent_of_mean": 3.5546491006304715
+    },
+    "without competitor prices": {
+      "mae": 4.482909024555169,
+      "rmse": 8.994030502156395,
+      "mape": 4.175859189502042,
+      "r2": 0.9846576851372655,
+      "mae_percent_of_mean": 4.320682126039834
+    },
+    "without previous price": {
+      "mae": 22.930787378817694,
+      "rmse": 44.8544562923792,
+      "mape": 21.775327721356632,
+      "r2": 0.6184131740582259,
+      "mae_percent_of_mean": 22.1009711821017
+    }
+  },
+  "confidence_check_validation": {
+    "High": {
+      "rows": 59,
+      "mape": 2.1186991087491145
+    },
+    "Medium": {
+      "rows": 62,
+      "mape": 3.531810080964309
+    },
+    "Low": {
+      "rows": 26,
+      "mape": 5.8392296316595775
+    }
+  },
+  "noise_validation": {
+    "comp_1": {
+      "max_change_percent": 3.420006018049768,
+      "share_over_10_percent": 0.0
+    },
+    "comp_2": {
+      "max_change_percent": 4.564863719263138,
+      "share_over_10_percent": 0.0
+    },
+    "comp_3": {
+      "max_change_percent": 8.34135246637545,
+      "share_over_10_percent": 0.0
+    },
+    "lag_price": {
+      "max_change_percent": 20.849581652995344,
+      "share_over_10_percent": 7.142857142857142
+    },
+    "freight_price": {
+      "max_change_percent": 2.4143789381525447,
+      "share_over_10_percent": 0.0
+    },
+    "product_score": {
+      "max_change_percent": 6.227349659838867,
+      "share_over_10_percent": 0.0
+    },
+    "weekend": {
+      "max_change_percent": 0.18494367659647576,
+      "share_over_10_percent": 0.0
+    },
+    "holiday": {
+      "max_change_percent": 0.0,
+      "share_over_10_percent": 0.0
+    },
+    "month": {
+      "max_change_percent": 0.35388410002712906,
+      "share_over_10_percent": 0.0
+    }
+  },
+  "importance": {
+    "lag_price": 66.3967110205857,
+    "comp_3": 1.8124332777529086,
+    "comp_2": 0.9844272821815991,
+    "comp_1": 0.32116586427659743,
+    "freight_price": 0.3043774769647042,
+    "product_score": 0.1871090627929514,
+    "category": 0.14644536091814295,
+    "weekend": 0.015009672147245934,
+    "holiday": 0.0034875648814286066,
+    "month": -0.007733836254433668
+  },
+  "demand_model": {
+    "model": "Extra Trees Regressor with product identity and previous observed quantity",
+    "validation": {
+      "mae": 8.258022905193823,
+      "r2": 0.4034757489651355
+    },
+    "validation_median_baseline": {
+      "mae": 10.285714285714286,
+      "r2": -0.06571189464875027
+    },
+    "params": {
+      "n_estimators": 300,
+      "min_samples_leaf": 3,
+      "max_features": 0.8,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "features": [
+      "unit_price",
+      "comp_1",
+      "comp_2",
+      "comp_3",
+      "lag_price",
+      "freight_price",
+      "product_score",
+      "weekend",
+      "holiday",
+      "month",
+      "lag_qty",
+      "product_category_name",
+      "product_id"
+    ]
+  },
+  "test": {
+    "scores": {
+      "Baseline: previous price": {
+        "mae": 3.356540462375,
+        "rmse": 8.76158730759709,
+        "mape": 3.1292730123860713,
+        "r2": 0.9847989625762941,
+        "mae_percent_of_mean": 3.4558609167282692
+      },
+      "Baseline: average competitor": {
+        "mae": 37.25548401887501,
+        "rmse": 73.69810419792064,
+        "mape": 32.841400459047776,
+        "r2": -0.0755244179786092,
+        "mae_percent_of_mean": 38.35787847572224
+      },
+      "Random Forest": {
+        "mae": 5.051813141537737,
+        "rmse": 8.939856325769016,
+        "mape": 5.021649139573163,
+        "r2": 0.984174088940918,
+        "mae_percent_of_mean": 5.201296927641218
+      }
+    },
+    "subsets": {
+      "price changed": {
+        "rows": 82,
+        "model_mae": 7.22361485065165,
+        "previous_price_mae": 6.549225292439024
+      },
+      "price unchanged": {
+        "rows": 78,
+        "model_mae": 2.7686369858025968,
+        "previous_price_mae": 0.0001282051282051027
+      }
+    },
+    "by_category": {
+      "bed_bath_table": {
+        "rows": 15,
+        "mae": 2.6257682801889795
+      },
+      "computers_accessories": {
+        "rows": 17,
+        "mae": 3.8987574294843426
+      },
+      "consoles_games": {
+        "rows": 3,
+        "mae": 0.42370847079986146
+      },
+      "cool_stuff": {
+        "rows": 3,
+        "mae": 8.738786869866713
+      },
+      "furniture_decor": {
+        "rows": 15,
+        "mae": 5.294474212535627
+      },
+      "garden_tools": {
+        "rows": 36,
+        "mae": 3.8954326565962694
+      },
+      "health_beauty": {
+        "rows": 37,
+        "mae": 5.180036825894685
+      },
+      "perfumery": {
+        "rows": 6,
+        "mae": 1.7201402348998442
+      },
+      "watches_gifts": {
+        "rows": 28,
+        "mae": 9.053654404534537
+      }
+    },
+    "noise": {
+      "comp_1": {
+        "max_change_percent": 3.328147729701389,
+        "share_over_10_percent": 0.0
+      },
+      "comp_2": {
+        "max_change_percent": 17.753051138979703,
+        "share_over_10_percent": 0.3125
+      },
+      "comp_3": {
+        "max_change_percent": 8.50630701311586,
+        "share_over_10_percent": 0.0
+      },
+      "lag_price": {
+        "max_change_percent": 62.0158194526021,
+        "share_over_10_percent": 9.6875
+      },
+      "freight_price": {
+        "max_change_percent": 2.6409504470262712,
+        "share_over_10_percent": 0.0
+      },
+      "product_score": {
+        "max_change_percent": 6.5943516654336065,
+        "share_over_10_percent": 0.0
+      },
+      "weekend": {
+        "max_change_percent": 0.14742919310545247,
+        "share_over_10_percent": 0.0
+      },
+      "holiday": {
+        "max_change_percent": 2.321442051635633,
+        "share_over_10_percent": 0.0
+      },
+      "month": {
+        "max_change_percent": 1.4289708589166017,
+        "share_over_10_percent": 0.0
+      }
+    },
+    "targets": [
+      {
+        "target": "R2 at least 0.80",
+        "value": 0.984174088940918,
+        "met": true
+      },
+      {
+        "target": "MAE within 10% of mean price (percent)",
+        "value": 5.201296927641218,
+        "met": true
+      },
+      {
+        "target": "MAPE at most 10 (percent)",
+        "value": 5.021649139573163,
+        "met": true
+      },
+      {
+        "target": "MAE at least 15% below best baseline (percent)",
+        "value": -50.506546790239106,
+        "met": false
+      },
+      {
+        "target": "5% input noise moves price at most 10% (worst, percent)",
+        "value": 62.0158194526021,
+        "met": false
+      }
+    ],
+    "demand": {
+      "mae": 9.357697751322752,
+      "r2": 0.16934229324745564
+    },
+    "predictions": [
+      {
+        "actual": 39.99,
+        "predicted": 39.71233030279982
+      },
+      {
+        "actual": 83.64961538,
+        "predicted": 86.29795303340026
+      },
+      {
+        "actual": 88.24,
+        "predicted": 91.2593800375
+      },
+      {
+        "actual": 47.9,
+        "predicted": 45.810855555333276
+      },
+      {
+        "actual": 79.8,
+        "predicted": 83.11422726366685
+      },
+      {
+        "actual": 119.0,
+        "predicted": 117.76772337133366
+      },
+      {
+        "actual": 149.9,
+        "predicted": 145.71273728666637
+      },
+      {
+        "actual": 36.2,
+        "predicted": 36.61198321826653
+      },
+      {
+        "actual": 35.0,
+        "predicted": 35.99005548673323
+      },
+      {
+        "actual": 35.0,
+        "predicted": 36.9195957971999
+      },
+      {
+        "actual": 69.9,
+        "predicted": 71.0817612578001
+      },
+      {
+        "actual": 35.0,
+        "predicted": 36.9597579819999
+      },
+      {
+        "actual": 99.9,
+        "predicted": 100.43099646540045
+      },
+      {
+        "actual": 110.0,
+        "predicted": 111.85127706860037
+      },
+      {
+        "actual": 53.70952381,
+        "predicted": 52.52087428139992
+      },
+      {
+        "actual": 49.9,
+        "predicted": 53.03110071059984
+      },
+      {
+        "actual": 110.0,
+        "predicted": 111.29009575653377
+      },
+      {
+        "actual": 53.05789474,
+        "predicted": 52.54079359313327
+      },
+      {
+        "actual": 53.41515152,
+        "predicted": 52.54079359313327
+      },
+      {
+        "actual": 52.9,
+        "predicted": 52.94387613346655
+      },
+      {
+        "actual": 179.0,
+        "predicted": 172.2653279939998
+      },
+      {
+        "actual": 52.56666667,
+        "predicted": 52.57396914903327
+      },
+      {
+        "actual": 52.06928571,
+        "predicted": 58.43741438863326
+      },
+      {
+        "actual": 330.0,
+        "predicted": 326.31879131299996
+      },
+      {
+        "actual": 119.99,
+        "predicted": 112.12280069750038
+      },
+      {
+        "actual": 29.9,
+        "predicted": 29.905924691366508
+      },
+      {
+        "actual": 352.25,
+        "predicted": 349.63190909066515
+      },
+      {
+        "actual": 64.99,
+        "predicted": 60.72810158746664
+      },
+      {
+        "actual": 58.99,
+        "predicted": 59.02117460336661
+      },
+      {
+        "actual": 79.99,
+        "predicted": 69.2797160357001
+      },
+      {
+        "actual": 23.99,
+        "predicted": 24.19022962969985
+      },
+      {
+        "actual": 119.9,
+        "predicted": 117.49895762413377
+      },
+      {
+        "actual": 132.53125,
+        "predicted": 147.03565979899983
+      },
+      {
+        "actual": 118.1318182,
+        "predicted": 118.84102358160051
+      },
+      {
+        "actual": 78.0,
+        "predicted": 78.26891204466668
+      },
+      {
+        "actual": 105.0,
+        "predicted": 106.47230666666701
+      },
+      {
+        "actual": 199.0,
+        "predicted": 203.37032749566671
+      },
+      {
+        "actual": 103.7925234,
+        "predicted": 106.57940666666701
+      },
+      {
+        "actual": 258.9695652,
+        "predicted": 206.67957474833395
+      },
+      {
+        "actual": 145.1666667,
+        "predicted": 145.00257480199988
+      },
+      {
+        "actual": 39.99,
+        "predicted": 39.531775757399814
+      },
+      {
+        "actual": 79.9,
+        "predicted": 86.46203659973352
+      },
+      {
+        "actual": 84.9,
+        "predicted": 87.83153501310017
+      },
+      {
+        "actual": 47.9,
+        "predicted": 45.835962962799954
+      },
+      {
+        "actual": 73.0,
+        "predicted": 77.88198948186665
+      },
+      {
+        "actual": 78.9,
+        "predicted": 78.31589235986667
+      },
+      {
+        "actual": 114.4911538,
+        "predicted": 113.67457814823375
+      },
+      {
+        "actual": 89.9,
+        "predicted": 90.54606758163378
+      },
+      {
+        "actual": 149.9,
+        "predicted": 147.04681380066643
+      },
+      {
+        "actual": 36.2,
+        "predicted": 36.62957109706653
+      },
+      {
+        "actual": 65.0,
+        "predicted": 39.97361481479986
+      },
+      {
+        "actual": 35.0,
+        "predicted": 37.12752220419989
+      },
+      {
+        "actual": 89.9,
+        "predicted": 74.49010811076667
+      },
+      {
+        "actual": 35.0,
+        "predicted": 36.83959503379986
+      },
+      {
+        "actual": 99.9,
+        "predicted": 100.45176313206713
+      },
+      {
+        "actual": 89.99,
+        "predicted": 111.95401318000047
+      },
+      {
+        "actual": 49.9,
+        "predicted": 50.66029413233311
+      },
+      {
+        "actual": 49.9,
+        "predicted": 50.583127919633114
+      },
+      {
+        "actual": 96.65666667,
+        "predicted": 111.07802388956709
+      },
+      {
+        "actual": 49.9,
+        "predicted": 50.69596442579978
+      },
+      {
+        "actual": 49.9,
+        "predicted": 50.69813109246645
+      },
+      {
+        "actual": 49.9,
+        "predicted": 50.65299036886643
+      },
+      {
+        "actual": 159.0,
+        "predicted": 173.88113204533306
+      },
+      {
+        "actual": 49.9,
+        "predicted": 50.68499884469979
+      },
+      {
+        "actual": 84.99,
+        "predicted": 84.95288789396697
+      },
+      {
+        "actual": 49.98,
+        "predicted": 58.3922426443666
+      },
+      {
+        "actual": 330.0,
+        "predicted": 325.9091024226667
+      },
+      {
+        "actual": 122.99,
+        "predicted": 117.05344666666686
+      },
+      {
+        "actual": 29.9,
+        "predicted": 29.88723333333317
+      },
+      {
+        "actual": 364.0,
+        "predicted": 349.89999999999844
+      },
+      {
+        "actual": 66.99,
+        "predicted": 60.707201587466635
+      },
+      {
+        "actual": 58.99,
+        "predicted": 58.98403174616662
+      },
+      {
+        "actual": 79.99,
+        "predicted": 69.37787090903342
+      },
+      {
+        "actual": 23.99,
+        "predicted": 23.90495185226652
+      },
+      {
+        "actual": 119.1785714,
+        "predicted": 117.10734060286707
+      },
+      {
+        "actual": 138.22,
+        "predicted": 137.05399885333344
+      },
+      {
+        "actual": 139.9,
+        "predicted": 118.59009726440044
+      },
+      {
+        "actual": 78.0,
+        "predicted": 78.01010634916666
+      },
+      {
+        "actual": 105.0,
+        "predicted": 105.03040666666699
+      },
+      {
+        "actual": 119.0,
+        "predicted": 106.51690000000032
+      },
+      {
+        "actual": 245.9,
+        "predicted": 204.27195470066727
+      },
+      {
+        "actual": 152.6333333,
+        "predicted": 139.46600454866663
+      },
+      {
+        "actual": 39.99,
+        "predicted": 39.588318181666494
+      },
+      {
+        "actual": 77.93333333,
+        "predicted": 69.34650723273342
+      },
+      {
+        "actual": 84.9,
+        "predicted": 85.92658599316684
+      },
+      {
+        "actual": 47.9,
+        "predicted": 45.5847265059333
+      },
+      {
+        "actual": 66.34214286,
+        "predicted": 77.8166440435
+      },
+      {
+        "actual": 77.9,
+        "predicted": 78.24699365049999
+      },
+      {
+        "actual": 119.99,
+        "predicted": 112.86078107730042
+      },
+      {
+        "actual": 78.9,
+        "predicted": 90.43162666666711
+      },
+      {
+        "actual": 149.9,
+        "predicted": 146.7168561036665
+      },
+      {
+        "actual": 36.2,
+        "predicted": 36.62957109706653
+      },
+      {
+        "actual": 35.0,
+        "predicted": 37.12752220419989
+      },
+      {
+        "actual": 89.9,
+        "predicted": 105.66669997923356
+      },
+      {
+        "actual": 78.53571429,
+        "predicted": 100.77660959713374
+      },
+      {
+        "actual": 99.99,
+        "predicted": 116.68293974803382
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.39539315179984
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.35894560709985
+      },
+      {
+        "actual": 99.99,
+        "predicted": 105.72626636566683
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.414272651966506
+      },
+      {
+        "actual": 49.91,
+        "predicted": 51.39693931863317
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.38957880703317
+      },
+      {
+        "actual": 139.0,
+        "predicted": 146.86309093433331
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.41831775923317
+      },
+      {
+        "actual": 51.512,
+        "predicted": 58.3740725385666
+      },
+      {
+        "actual": 330.0,
+        "predicted": 337.0721933333326
+      },
+      {
+        "actual": 122.99,
+        "predicted": 114.69325464540013
+      },
+      {
+        "actual": 29.9,
+        "predicted": 29.913233333333167
+      },
+      {
+        "actual": 364.0,
+        "predicted": 349.89999999999844
+      },
+      {
+        "actual": 66.99,
+        "predicted": 60.707201587466635
+      },
+      {
+        "actual": 58.99,
+        "predicted": 59.02117460336661
+      },
+      {
+        "actual": 79.99,
+        "predicted": 69.3840613852001
+      },
+      {
+        "actual": 23.99,
+        "predicted": 23.90495185226652
+      },
+      {
+        "actual": 49.99,
+        "predicted": 51.75328395756657
+      },
+      {
+        "actual": 118.7,
+        "predicted": 117.50157388773368
+      },
+      {
+        "actual": 155.0,
+        "predicted": 141.65520017566672
+      },
+      {
+        "actual": 138.98,
+        "predicted": 144.1864582499999
+      },
+      {
+        "actual": 78.0,
+        "predicted": 78.01206220143334
+      },
+      {
+        "actual": 105.0,
+        "predicted": 104.77346000000021
+      },
+      {
+        "actual": 118.3636364,
+        "predicted": 119.06425286213373
+      },
+      {
+        "actual": 169.3493182,
+        "predicted": 202.94620327733386
+      },
+      {
+        "actual": 157.1428571,
+        "predicted": 147.65296494466642
+      },
+      {
+        "actual": 39.24,
+        "predicted": 39.56699999986649
+      },
+      {
+        "actual": 74.0,
+        "predicted": 68.23224854076675
+      },
+      {
+        "actual": 84.9,
+        "predicted": 85.81104061550026
+      },
+      {
+        "actual": 79.9,
+        "predicted": 70.66079841250009
+      },
+      {
+        "actual": 77.9,
+        "predicted": 78.24699365049999
+      },
+      {
+        "actual": 119.99,
+        "predicted": 118.73610503286699
+      },
+      {
+        "actual": 149.9,
+        "predicted": 146.64239138399972
+      },
+      {
+        "actual": 65.0,
+        "predicted": 65.19991993766676
+      },
+      {
+        "actual": 35.0,
+        "predicted": 37.10282826479989
+      },
+      {
+        "actual": 103.2333333,
+        "predicted": 106.14621174396689
+      },
+      {
+        "actual": 35.0,
+        "predicted": 36.83959503379986
+      },
+      {
+        "actual": 83.83333333,
+        "predicted": 76.92752313679999
+      },
+      {
+        "actual": 98.32333333,
+        "predicted": 103.8963850534668
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.39539315179984
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.35313126233318
+      },
+      {
+        "actual": 99.99,
+        "predicted": 106.15959141186681
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.41117958933317
+      },
+      {
+        "actual": 49.91,
+        "predicted": 51.414272651966506
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.38957880703317
+      },
+      {
+        "actual": 139.0,
+        "predicted": 130.22936731933353
+      },
+      {
+        "actual": 49.9,
+        "predicted": 51.43255802993317
+      },
+      {
+        "actual": 50.71,
+        "predicted": 58.44259476069994
+      },
+      {
+        "actual": 330.0,
+        "predicted": 325.52743575600005
+      },
+      {
+        "actual": 122.99,
+        "predicted": 116.44398000000014
+      },
+      {
+        "actual": 29.9,
+        "predicted": 29.909924691366506
+      },
+      {
+        "actual": 364.0,
+        "predicted": 349.3447272719986
+      },
+      {
+        "actual": 66.99,
+        "predicted": 60.73648253979998
+      },
+      {
+        "actual": 58.99,
+        "predicted": 59.02663492073326
+      },
+      {
+        "actual": 82.82142857,
+        "predicted": 69.62840364896675
+      },
+      {
+        "actual": 23.99,
+        "predicted": 23.89705061773319
+      },
+      {
+        "actual": 49.99,
+        "predicted": 51.75328395756657
+      },
+      {
+        "actual": 116.9066667,
+        "predicted": 118.03024090900044
+      },
+      {
+        "actual": 145.5509091,
+        "predicted": 151.44854551266647
+      },
+      {
+        "actual": 138.0,
+        "predicted": 141.30454431066664
+      },
+      {
+        "actual": 77.82142857,
+        "predicted": 78.11971951443333
+      },
+      {
+        "actual": 105.0,
+        "predicted": 104.91319333333358
+      },
+      {
+        "actual": 112.0,
+        "predicted": 119.00957953393375
+      },
+      {
+        "actual": 157.9454545,
+        "predicted": 149.97826096466645
+      }
+    ]
+  }
+}
